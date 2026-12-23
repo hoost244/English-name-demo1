@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>English Name</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 400px;
+    margin: 70px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #ccc;
+}
+
+h2 {
+    text-align: center;
+    color: #1769e0;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 17px;
+    direction: ltr;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #1769e0;
+    color: white;
+    font-size: 16px;
+}
+
+#result {
+    margin-top: 20px;
+    text-align: center;
+    direction: ltr;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>English Name Entry</h2>
+
+<label for="englishName">Name in English</label>
+
+<input
+type="text"
+id="englishName"
+placeholder="Enter your full name"
+autocomplete="name"
+>
+
+<button onclick="saveName()">Save Name</button>
+
+<button onclick="copyName()">Copy Name</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function saveName() {
+    const name = document.getElementById("englishName").value.trim();
+
+    if (!name) {
+        alert("Please enter your English name");
+        return;
+    }
+
+    localStorage.setItem("englishName", name);
+
+    document.getElementById("result").innerText =
+        "Saved: " + name;
+
+    alert("Name saved successfully");
+}
+
+function copyName() {
+    const name = document.getElementById("englishName").value.trim();
+
+    if (!name) {
+        alert("Please enter your name first");
+        return;
+    }
+
+    navigator.clipboard.writeText(name)
+    .then(() => alert("Name copied successfully"));
+}
+
+</script>
+
+</body>
+</html>
